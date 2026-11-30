@@ -188,7 +188,7 @@ Windows 可用 `start-all.bat`，Linux/Mac 可用 `bash start-all.sh`（脚本�
 
 ## 八、常见问题
 
-1. **端口被占用**：报 `Port 8181 was already in use`。改对应模块 `application.yml` 的 `server.port`，同时改调用方的 Feign 地址（`campus.ai.url` / `campus.user.url` / `campus.workorder.url`）和前端 `api/index.js` 的 BASE。
+1. **端口被占用**：报错 `Port 8181 was already in use`。改对应模块 `application.yml` 的 `server.port`，同时改调用方的 Feign 地址（`campus.ai.url` / `campus.user.url` / `campus.workorder.url`）和前端 `api/index.js` 的 BASE。
 2. **Maven 依赖下载慢**：在 `~/.m2/settings.xml` 配置阿里云镜像：
    ```xml
    <mirror>
