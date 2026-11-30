@@ -1,0 +1,39 @@
+server:
+  port: 8181
+
+spring:
+  application:
+    name: campus-user-service
+  # ============ 默认：H2 内存库，启动即用，无需安装数据库 ============
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:campus_user;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  # ============ 切换 MySQL：注释上面 4 行，放开下面 4 行 ============
+  #  datasource:
+  #    driver-class-name: com.mysql.cj.jdbc.Driver
+  #    url: jdbc:mysql://localhost:3306/campus_workorder?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+  #    username: root
+  #    password: 123456
+  #  注意：切 MySQL 后请把下面 sql.init.mode 改成 never，并手动执行 sql/campus_workorder.sql
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    com.campus: info
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{20} - %msg%n"

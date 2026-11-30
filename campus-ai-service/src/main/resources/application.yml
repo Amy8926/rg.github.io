@@ -1,0 +1,10 @@
+server:
+  port: 8183
+
+spring:
+  application:
+    name: campus-ai-service
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} - %msg%n"

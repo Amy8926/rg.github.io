@@ -1,0 +1,14 @@
+server:
+  port: 8184
+
+spring:
+  application:
+    name: campus-stat-service
+
+campus:
+  workorder:
+    url: http://localhost:8182
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} - %msg%n"
